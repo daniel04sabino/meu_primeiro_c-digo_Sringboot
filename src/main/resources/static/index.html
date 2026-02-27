@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistema</title>
+</head>
+<body>
+
+<h1>Cadastro de Usuário</h1>
+
+<input type="text" id="nome" placeholder="Digite o nome">
+<button onclick="cadastrar()">Cadastrar</button>
+
+<h2>Lista</h2>
+<button onclick="listar()">Listar</button>
+
+<ul id="lista"></ul>
+
+<script>
+
+const url = "http://localhost:8080/usuarios";
+
+function listar(){
+    fetch(url)
+    .then(res => res.json())
+    .then(dados => {
+        let lista = document.getElementById("lista");
+        lista.innerHTML = "";
+
+        dados.forEach(u => {
+            lista.innerHTML += `<li>${u.nome}</li>`;
+        });
+    });
+}
+
+function cadastrar(){
+    let nome = document.getElementById("nome").value;
+
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ nome: nome })
+    })
+    .then(res => res.json())
+    .then(() => {
+        alert("Cadastrado!");
+        listar();
+    });
+}
+
+</script>
+
+</body>
+</html>
